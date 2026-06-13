@@ -1,0 +1,82 @@
+# ──────────── General ────────────
+.DS_Store
+*.log
+*.swp
+*.swo
+*.bak
+
+# ──────────── IDE ────────────
+.vscode/
+.idea/
+*.iml
+.fleet/
+.claude/
+
+# ──────────── Environment ────────────
+.env
+.env.local
+.env.*.local
+!.env.example
+
+# ──────────── Node / NestJS ────────────
+node_modules/
+dist/
+build/
+coverage/
+.nyc_output/
+*.tsbuildinfo
+
+# ──────────── Flutter / Dart ────────────
+mobile/.dart_tool/
+mobile/.flutter-plugins
+mobile/.flutter-plugins-dependencies
+mobile/.packages
+mobile/build/
+mobile/.pub-cache/
+mobile/.pub/
+mobile/pubspec.lock
+
+# iOS
+mobile/ios/Pods/
+mobile/ios/.symlinks/
+mobile/ios/Flutter/Flutter.framework
+mobile/ios/Flutter/Flutter.podspec
+mobile/ios/Flutter/flutter_export_environment.sh
+mobile/ios/Flutter/Generated.xcconfig
+mobile/ios/Runner.xcworkspace/xcuserdata/
+mobile/ios/Runner.xcodeproj/xcuserdata/
+mobile/ios/Runner.xcodeproj/project.xcworkspace/xcuserdata/
+mobile/ios/Runner/GeneratedPluginRegistrant.*
+mobile/ios/ServiceDefinitions.json
+mobile/ios/Runner/Info.plist
+mobile/ios/Flutter/AppFrameworkInfo.plist
+
+# Android
+mobile/android/.gradle/
+mobile/android/app/debug/
+mobile/android/app/profile/
+mobile/android/app/release/
+mobile/android/build/
+mobile/android/.cxx/
+mobile/android/local.properties
+mobile/android/key.properties
+mobile/android/app/google-services.json
+mobile/android/app/src/main/AndroidManifest.xml
+mobile/android/app/src/main/kotlin/**/MainActivity.kt
+mobile/android/app/src/main/res/drawable/launch_background.xml
+mobile/android/app/src/main/res/drawable-v21/launch_background.xml
+mobile/android/app/src/main/res/mipmap-*/ic_launcher.png
+mobile/android/app/src/main/res/values/ic_launcher_background.xml
+mobile/android/app/src/main/res/values/styles.xml
+
+# ──────────── Supabase ────────────
+supabase/.branches/
+supabase/.temp/
+mobile/lib/generated/supabase.dart
+
+# ──────────── Coverage & reports ────────────
+coverage/
+*.lcov
+.nyc_output/
+junit.xml
+test-report.xml
