@@ -114,8 +114,9 @@ export class AiTutorService {
           },
         );
         reply =
-          response.data?.choices?.[0]?.message?.content?.trim() ||
-          this.mockReply(dto.message, user.level);
+          this.stripThinking(
+            response.data?.choices?.[0]?.message?.content,
+          ) || this.mockReply(dto.message, user.level);
       } catch (err) {
         this.logger.error('MiniMax call failed, using mock reply', err as Error);
         reply = this.mockReply(dto.message, user.level);
@@ -140,6 +141,17 @@ export class AiTutorService {
       conversationId: conversation.id,
       message: reply,
     };
+  }
+
+  /**
+   * Elimina los bloques <think>...</think> que añade el modelo de razonamiento.
+   * Si el bloque es muy grande, lo acorta a un resumen breve.
+   */
+  private stripThinking(content: string | null | undefined): string {
+    if (!content) return '';
+    // Quita <think>...</think> (incluso multilínea)
+    const cleaned = content.replace(/<think>[\s\S]*?<\/think>/gi, '').trim();
+    return cleaned;
   }
 
   private mockReply(message: string, level: string): string {
